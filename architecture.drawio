@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.2.2">
+  <diagram id="account-history" name="История счетов">
+    <mxGraphModel dx="1410" dy="898" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1410" pageHeight="898" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="История владельцев и статусов счетов" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=38;fontColor=#172A3B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="34" width="1285" height="56" />
+        </mxCell>
+        <mxCell id="subtitle" value="Практическая №2 · Вариант 1 · PostgreSQL → CDC → SCD Type 2 → Lakehouse" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=19;fontColor=#3E5265;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="49" y="94" width="1285" height="30" />
+        </mxCell>
+        <mxCell id="inputs" value="ЗАХВАТ И ОБРАБОТКА ИЗМЕНЕНИЙ" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#3E5265;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="153" width="670" height="22" />
+        </mxCell>
+        <mxCell id="outputs" value="ХРАНЕНИЕ И ЗАПРОСЫ К ИСТОРИИ" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#3E5265;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="482" width="720" height="22" />
+        </mxCell>
+        <mxCell id="postgres" value="&lt;div style=&quot;font-family:Arial;color:#172A3B;font-size:21px&quot;&gt;&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-family:Arial;color:#3E5265;font-size:14px;margin-top:8px&quot;&gt;Справочник accounts&lt;br&gt;WAL и слот репликации&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#E4F1F8;strokeColor=#5C94B2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="51" y="193" width="252" height="132" />
+        </mxCell>
+        <mxCell id="debezium" value="&lt;div style=&quot;font-family:Arial;color:#172A3B;font-size:21px&quot;&gt;&lt;b&gt;Debezium&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-family:Arial;color:#3E5265;font-size:14px;margin-top:8px&quot;&gt;Снимок и CDC через pgoutput&lt;br&gt;Коннектор в Kafka Connect&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#FCF2D9;strokeColor=#B28A3F;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="403" y="193" width="252" height="132" />
+        </mxCell>
+        <mxCell id="kafka" value="&lt;div style=&quot;font-family:Arial;color:#172A3B;font-size:21px&quot;&gt;&lt;b&gt;Apache Kafka&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-family:Arial;color:#3E5265;font-size:14px;margin-top:8px&quot;&gt;operations.public.accounts&lt;br&gt;Ключ account_id, 1 раздел&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#FCF2D9;strokeColor=#B28A3F;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="755" y="193" width="252" height="132" />
+        </mxCell>
+        <mxCell id="worker" value="&lt;div style=&quot;font-family:Arial;color:#172A3B;font-size:21px&quot;&gt;&lt;b&gt;Python + PyIceberg&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-family:Arial;color:#3E5265;font-size:14px;margin-top:8px&quot;&gt;До 100 записей за микробатч&lt;br&gt;Дедупликация и SCD Type 2&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#FCF2D9;strokeColor=#B28A3F;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1107" y="193" width="252" height="132" />
+        </mxCell>
+        <mxCell id="users" value="&lt;div style=&quot;font-family:Arial;color:#172A3B;font-size:21px&quot;&gt;&lt;b&gt;Пользователи&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-family:Arial;color:#3E5265;font-size:14px;margin-top:8px&quot;&gt;Бухгалтерия и аналитики&lt;br&gt;Владелец и статус на дату&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#EEE9FA;strokeColor=#8B75B4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="51" y="525" width="252" height="132" />
+        </mxCell>
+        <mxCell id="duckdb" value="&lt;div style=&quot;font-family:Arial;color:#172A3B;font-size:21px&quot;&gt;&lt;b&gt;DuckDB&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-family:Arial;color:#3E5265;font-size:14px;margin-top:8px&quot;&gt;SQL по снимку Iceberg&lt;br&gt;Чтение через PyIceberg&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#EEE9FA;strokeColor=#8B75B4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="403" y="525" width="252" height="132" />
+        </mxCell>
+        <mxCell id="catalog" value="&lt;div style=&quot;font-family:Arial;color:#172A3B;font-size:21px&quot;&gt;&lt;b&gt;SQL-каталог&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-family:Arial;color:#3E5265;font-size:14px;margin-top:8px&quot;&gt;SQLite на отдельном томе&lt;br&gt;Указатель на метаданные&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#E4F4EB;strokeColor=#579572;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="755" y="525" width="252" height="132" />
+        </mxCell>
+        <mxCell id="iceberg" value="&lt;div style=&quot;font-family:Arial;color:#172A3B;font-size:21px&quot;&gt;&lt;b&gt;Apache Iceberg&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-family:Arial;color:#3E5265;font-size:14px;margin-top:8px&quot;&gt;S3-хранилище SeaweedFS&lt;br&gt;Parquet и метаданные&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#E4F4EB;strokeColor=#579572;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1107" y="525" width="252" height="132" />
+        </mxCell>
+        <mxCell id="wal" value="чтение&lt;br&gt;WAL" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496277;fontColor=#3E5265;fontFamily=Arial;fontSize=14;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=0;" edge="1" parent="1" source="postgres" target="debezium">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-31" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cdc" value="события&lt;br&gt;r/c/u/d" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496277;fontColor=#3E5265;fontFamily=Arial;fontSize=14;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=0;" edge="1" parent="1" source="debezium" target="kafka">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-31" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="batch" value="чтение&lt;br&gt;батча" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496277;fontColor=#3E5265;fontFamily=Arial;fontSize=14;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=0;" edge="1" parent="1" source="kafka" target="worker">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-31" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="offset" value="Фиксация offset после коммита" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496277;fontColor=#3E5265;fontFamily=Arial;fontSize=14;labelBackgroundColor=#F8FAFC;exitX=0.5;exitY=0;entryX=0.5;entryY=0;dashed=1;" edge="1" parent="1" source="worker" target="kafka">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1233" y="150" />
+              <mxPoint x="881" y="150" />
+            </Array>
+            <mxPoint as="offset" x="0" y="-18" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="commit" value="Атомарный коммит Iceberg" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496277;fontColor=#3E5265;fontFamily=Arial;fontSize=14;labelBackgroundColor=#F8FAFC;exitX=0.18;exitY=1;entryX=0.5;entryY=0;dashed=0;" edge="1" parent="1" source="worker" target="catalog">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1152.36" y="410" />
+              <mxPoint x="881" y="410" />
+            </Array>
+            <mxPoint as="offset" x="15.320000000000164" y="-19" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="store" value="Запись Parquet&lt;br&gt;и метаданных" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496277;fontColor=#3E5265;fontFamily=Arial;fontSize=14;labelBackgroundColor=#F8FAFC;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=0;" edge="1" parent="1" source="worker" target="iceberg">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="67" y="2" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sql" value="SQL&lt;br&gt;на дату" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496277;fontColor=#3E5265;fontFamily=Arial;fontSize=14;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=0;" edge="1" parent="1" source="users" target="duckdb">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-31" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="metadata" value="Текущий&lt;br&gt;снимок" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496277;fontColor=#3E5265;fontFamily=Arial;fontSize=14;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=0;" edge="1" parent="1" source="duckdb" target="catalog">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-31" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="read" value="Чтение метаданных и Parquet" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496277;fontColor=#3E5265;fontFamily=Arial;fontSize=14;labelBackgroundColor=#F8FAFC;exitX=0.5;exitY=1;entryX=0.5;entryY=1;dashed=0;" edge="1" parent="1" source="duckdb" target="iceberg">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="529" y="723" />
+              <mxPoint x="1233" y="723" />
+            </Array>
+            <mxPoint as="offset" x="0" y="-19" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="separator" value="" style="shape=line;strokeColor=#D6E0E7;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="779" width="1310" height="1" />
+        </mxCell>
+        <mxCell id="legend" value="Легенда" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#172A3B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="49" y="803" width="95" height="29" />
+        </mxCell>
+        <mxCell id="legend-source" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#E4F1F8;strokeColor=#5C94B2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="159" y="808" width="21" height="21" />
+        </mxCell>
+        <mxCell id="legend-label-source" value="Источник" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#3E5265;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="191" y="805" width="110" height="27" />
+        </mxCell>
+        <mxCell id="legend-stream" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#FCF2D9;strokeColor=#B28A3F;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="294" y="808" width="21" height="21" />
+        </mxCell>
+        <mxCell id="legend-label-stream" value="Поток и обработка" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#3E5265;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="326" y="805" width="180" height="27" />
+        </mxCell>
+        <mxCell id="legend-lake" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#E4F4EB;strokeColor=#579572;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="492" y="808" width="21" height="21" />
+        </mxCell>
+        <mxCell id="legend-label-lake" value="Хранение Lakehouse" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#3E5265;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="524" y="805" width="192" height="27" />
+        </mxCell>
+        <mxCell id="legend-query" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#EEE9FA;strokeColor=#8B75B4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="700" y="808" width="21" height="21" />
+        </mxCell>
+        <mxCell id="legend-label-query" value="Аналитические запросы" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#3E5265;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="732" y="805" width="204" height="27" />
+        </mxCell>
+        <mxCell id="validity" value="Запрос на дату использует интервал [valid_from, valid_to) и исключает версии удаления." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#3E5265;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="49" y="847" width="1298" height="28" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
