@@ -1,5 +1,0 @@
-confluent-kafka==2.8.2
-duckdb==1.2.2
-pyarrow==19.0.1
-pyiceberg[sql-sqlite]==0.9.1
-pytz==2025.2
