@@ -1,0 +1,95 @@
+name: pr1-tpch
+
+x-catalog-environment: &catalog-environment
+  LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://catalog:catalog_demo@postgres:5432/catalog
+  LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://catalog:catalog_demo@postgres:5432/catalog
+  LAKEKEEPER__PG_ENCRYPTION_KEY: lakekeeper-local-demo-key
+  LAKEKEEPER__AUTHZ_BACKEND: allowall
+  NO_PROXY: localhost,127.0.0.1,postgres,storage,lakekeeper,trino
+  no_proxy: localhost,127.0.0.1,postgres,storage,lakekeeper,trino
+
+services:
+  postgres:
+    image: postgres:16.8-alpine
+    environment:
+      POSTGRES_DB: catalog
+      POSTGRES_USER: catalog
+      POSTGRES_PASSWORD: catalog_demo
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "catalog", "-d", "catalog"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - catalog-data:/var/lib/postgresql/data
+
+  storage:
+    image: chrislusf/seaweedfs:3.85
+    command:
+      - server
+      - -s3
+      - -dir=/data
+      - -ip=storage
+      - -ip.bind=0.0.0.0
+      - -master.volumeSizeLimitMB=128
+      - -master.volumePreallocate=false
+      - -s3.config=/etc/seaweedfs/s3.json
+    environment:
+      NO_PROXY: localhost,127.0.0.1,storage
+      no_proxy: localhost,127.0.0.1,storage
+    volumes:
+      - lake-data:/data
+      - ./config/s3.json:/etc/seaweedfs/s3.json:ro
+
+  migrate:
+    image: quay.io/lakekeeper/catalog:v0.15.1
+    command: ["migrate"]
+    environment: *catalog-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  lakekeeper:
+    image: quay.io/lakekeeper/catalog:v0.15.1
+    command: ["serve"]
+    environment: *catalog-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "/home/nonroot/lakekeeper", "healthcheck"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+
+  trino:
+    image: trinodb/trino:475
+    environment:
+      NO_PROXY: localhost,127.0.0.1,lakekeeper,storage,trino
+      no_proxy: localhost,127.0.0.1,lakekeeper,storage,trino
+    depends_on:
+      lakekeeper:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/usr/lib/trino/bin/health-check"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    volumes:
+      - ./config/trino/catalog:/etc/trino/catalog:ro
+      - ./config/trino/jvm.config:/etc/trino/jvm.config:ro
+      - ./config/trino/config.properties:/etc/trino/config.properties:ro
+
+  tools:
+    profiles: ["tools"]
+    build: ./tools
+    entrypoint: ["python", "/app/pr1_tools.py"]
+    environment:
+      NO_PROXY: localhost,127.0.0.1,storage,lakekeeper,trino
+      no_proxy: localhost,127.0.0.1,storage,lakekeeper,trino
+    volumes:
+      - ./sql:/sql:ro
+
+volumes:
+  catalog-data:
+  lake-data:
